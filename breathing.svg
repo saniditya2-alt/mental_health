@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" role="img" aria-label="Slow breathing guide: in for 4, out for 6">
+  <rect width="480" height="290" rx="16" fill="#e8f3f0"/>
+  <text x="240" y="40" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#155248">Slow breathing</text>
+  <circle cx="120" cy="150" r="75" fill="#1d6f63"/>
+  <text x="120" y="145" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#fff">Breathe in</text>
+  <text x="120" y="170" text-anchor="middle" font-family="Arial" font-size="16" fill="#fff">count to 4</text>
+  <line x1="205" y1="150" x2="265" y2="150" stroke="#1d6f63" stroke-width="5"/>
+  <polygon points="265,138 285,150 265,162" fill="#1d6f63"/>
+  <circle cx="360" cy="150" r="75" fill="#155248"/>
+  <text x="360" y="145" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#fff">Breathe out</text>
+  <text x="360" y="170" text-anchor="middle" font-family="Arial" font-size="16" fill="#fff">count to 6</text>
+  <text x="240" y="268" text-anchor="middle" font-family="Arial" font-size="16" fill="#333">Sit comfortably and repeat a few times.</text>
+</svg>

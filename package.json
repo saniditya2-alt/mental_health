@@ -1,0 +1,21 @@
+{
+  "name": "mental-wellness-support",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/copy-web-assets.cjs",
+    "cap:sync": "npm run build && cap sync",
+    "android": "npm run build && cap sync android",
+    "ios": "npm run build && cap sync ios",
+    "open:android": "cap open android",
+    "open:ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}
