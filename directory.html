@@ -31,6 +31,20 @@
   <main>
     <h1>Find Help</h1>
     <p>Clinics, helplines, and NGOs. Search or filter below.</p>
+    <section class="language-region card" aria-labelledby="language-region-title">
+      <h2 id="language-region-title">Choose your language region</h2>
+      <p>Browse support options commonly used in your area. Availability and languages can change; call to confirm.</p>
+      <label for="languageRegion">Language and region</label>
+      <select id="languageRegion" aria-label="Language and region">
+        <option value="">All regions</option>
+        <option value="hi">Hindi — North and Central India</option>
+        <option value="kn">Kannada — Karnataka</option>
+        <option value="ta">Tamil — Tamil Nadu</option>
+        <option value="te">Telugu — Andhra Pradesh and Telangana</option>
+        <option value="en">English — All India</option>
+      </select>
+      <p id="regionNote" class="region-note"></p>
+    </section>
     <div class="directory-filters">
       <label for="search">Search by name or area</label>
       <div class="filter-row">
@@ -42,8 +56,8 @@
     <p>Timings and fees can change. Please call to confirm.</p>
     <div id="list"></div>
   </main>
+  <script src="i18n.js"></script>
   <script src="data.js"></script>
   <script src="directory.js"></script>
-  <script src="i18n.js"></script>
 </body>
 </html>

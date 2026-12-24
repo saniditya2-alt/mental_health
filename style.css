@@ -403,6 +403,11 @@ button:focus-visible, .button-link:focus-visible, a:focus-visible { outline: 3px
   box-shadow: var(--shadow);
 }
 .directory-filters label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--sage-dark); }
+.language-region { margin: 18px 0; }
+.language-region h2 { margin-top: 0; }
+.language-region label { display: block; font-weight: 700; margin: 12px 0 8px; color: var(--sage-dark); }
+.language-region select { width: min(100%, 420px); }
+.region-note { margin: 12px 0 0; color: var(--muted); font-weight: 600; }
 .filter-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .filter-row input { flex: 1 1 240px; }
 
