@@ -30,17 +30,21 @@
   </nav>
   <main>
     <h1>Find Help</h1>
-    <p>Clinics, helplines, and NGOs. Search or filter below.</p>
+    <p>National and region-specific helpline numbers. Search or filter below.</p>
     <section class="language-region card" aria-labelledby="language-region-title">
       <h2 id="language-region-title">Choose your language region</h2>
-      <p>Browse support options commonly used in your area. Availability and languages can change; call to confirm.</p>
+      <p>Browse support numbers by region. Phone listings and language availability can change; confirm with the service before relying on a number. For immediate danger in India, call 112.</p>
       <label for="languageRegion">Language and region</label>
       <select id="languageRegion" aria-label="Language and region">
         <option value="">All regions</option>
         <option value="hi">Hindi — North and Central India</option>
         <option value="kn">Kannada — Karnataka</option>
-        <option value="ta">Tamil — Tamil Nadu</option>
+        <option value="ta">Tamil — Tamil Nadu and Puducherry</option>
         <option value="te">Telugu — Andhra Pradesh and Telangana</option>
+        <option value="ml">Malayalam — Kerala</option>
+        <option value="mr">Marathi — Maharashtra</option>
+        <option value="bn">Bengali — West Bengal</option>
+        <option value="gu">Gujarati — Gujarat</option>
         <option value="en">English — All India</option>
       </select>
       <p id="regionNote" class="region-note"></p>
@@ -53,11 +57,11 @@
       </div>
       <p id="resultCount"></p>
     </div>
-    <p>Timings and fees can change. Please call to confirm.</p>
+    <p>Some regional numbers are transcribed from the <a href="https://www.aasra.info/helpline.html" target="_blank" rel="noopener noreferrer">AASRA helpline directory</a>, which notes that it does not operate or guarantee listed services. Numbers, hours, and language availability can change; confirm with the provider. In immediate danger in India, call 112.</p>
     <div id="list"></div>
   </main>
-  <script src="i18n.js"></script>
-  <script src="data.js"></script>
-  <script src="directory.js"></script>
+  <script src="i18n.js?v=regions-28"></script>
+  <script src="data.js?v=regions-28"></script>
+  <script src="directory.js?v=regions-28"></script>
 </body>
 </html>

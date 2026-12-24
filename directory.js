@@ -3,19 +3,27 @@ const languageRegion = document.getElementById("languageRegion");
 const regionNote = document.getElementById("regionNote");
 
 const LANGUAGE_REGIONS = {
-  hi: ["All India", "North and Central India"],
+  hi: ["All India", "Delhi", "Madhya Pradesh", "Rajasthan", "Gujarat"],
   kn: ["All India", "Bengaluru", "Yelahanka", "Karnataka"],
-  ta: ["All India", "Tamil Nadu"],
+  ta: ["All India", "Tamil Nadu", "Puducherry"],
   te: ["All India", "Andhra Pradesh", "Telangana"],
-  en: ["All India", "Bengaluru", "Yelahanka"]
+  ml: ["All India", "Kerala"],
+  mr: ["All India", "Maharashtra"],
+  bn: ["All India", "West Bengal"],
+  gu: ["All India", "Gujarat"],
+  en: null
 };
 
 const REGION_LABELS = {
-  hi: "Hindi support is shown for all-India services and Hindi-speaking regions.",
-  kn: "Kannada support is shown for all-India services and Karnataka/Bengaluru areas.",
-  ta: "Tamil support is shown for all-India services. Confirm Tamil availability before calling.",
-  te: "Telugu support is shown for all-India services. Confirm Telugu availability before calling.",
-  en: "English support is shown for all-India services and Bengaluru/Yelahanka options."
+  hi: "Showing listed support services in North/Central regions and all-India options. Confirm that Hindi is available.",
+  kn: "Showing listed services in Karnataka and all-India options. Confirm that Kannada is available.",
+  ta: "Showing listed services in Tamil Nadu/Puducherry and all-India options. Confirm that Tamil is available.",
+  te: "Showing listed services in Andhra Pradesh/Telangana and all-India options. Confirm that Telugu is available.",
+  ml: "Showing listed services in Kerala and all-India options. Confirm that Malayalam is available.",
+  mr: "Showing listed services in Maharashtra and all-India options. Confirm that Marathi is available.",
+  bn: "Showing listed services in West Bengal and all-India options. Confirm that Bengali is available.",
+  gu: "Showing listed services in Gujarat and all-India options. Confirm that Gujarati is available.",
+  en: "Showing support numbers from across India. Ask the service about available languages."
 };
 
 function show() {
@@ -28,8 +36,8 @@ function show() {
     return matchesType && matchesSearch && matchesRegion;
   });
   document.getElementById("resultCount").textContent = rows.length + " options found";
-  document.getElementById("list").innerHTML = rows.map(([name, t, area, info, cost, phone]) =>
-    `<div class="card directory-card"><h3>${name}</h3><p><b>Type:</b> ${t} | <b>Area:</b> ${area}</p><p>${info}</p><p><b>Cost:</b> ${cost}</p>${phone ? `<p><b>Phone:</b> <a href="tel:${phone}">${phone}</a></p>` : ""}</div>`).join("") || '<p class="empty-state">No matches. Try another word.</p>';
+  document.getElementById("list").innerHTML = rows.map(([name, t, area, info, cost, phone, source]) =>
+    `<div class="card directory-card"><h3>${name}</h3><p><b>Type:</b> ${t} | <b>Area:</b> ${area}</p><p>${info}</p><p><b>Cost:</b> ${cost}</p>${phone ? `<p><b>Phone:</b> <a href="tel:${phone}">${phone}</a></p>` : ""}${source ? `<p class="directory-source">Number listed by: <a href="${source}" target="_blank" rel="noopener noreferrer">${source === AASRA_DIRECTORY ? "AASRA directory (confirm with provider)" : "service website"}</a></p>` : ""}</div>`).join("") || '<p class="empty-state">No matches. Try another word.</p>';
   regionNote.textContent = REGION_LABELS[languageRegion.value] || "";
 }
 search.addEventListener("input", show);
