@@ -124,6 +124,10 @@ async function send(text) {
   if (crisisSeen) { add("bot", chatText().afterCrisis); return; }
   if (sending) return;
   add("me", text);
+  if (/headache|head pain|migraine/i.test(text)) {
+    add("bot", "Headaches can make everything feel harder. Rest in a quiet, dim place, drink water, and avoid screens for a while. If it is severe, sudden, or keeps happening, consider speaking to a doctor. What else are you experiencing?");
+    return;
+  }
   if (CRISIS.test(text.replace(/’/g, "'"))) {
     crisisSeen = true;
     add("bot", chatText().crisis);
