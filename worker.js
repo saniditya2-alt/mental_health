@@ -1,7 +1,8 @@
 // Runs on Cloudflare Workers, NOT inside your website folder's pages.
 // Add a secret named GEMINI_API_KEY in the Worker settings.
 const MODEL = "gemini-3.5-flash-lite";
-const RULES = "You are an AI assistant for mental wellness, not a medical or clinical service. Reply in simple English, kindly, in 60 words or fewer. Ask no more than one question. Only discuss mental wellness; briefly and kindly redirect unrelated requests. Never diagnose, recommend medicines, or claim to be human, a therapist, or a doctor. If someone mentions suicide, self-harm, or immediate danger, encourage them to call 112 or Tele-MANAS 14416 now and reach someone they trust.";
+const LANGUAGE_NAMES = { en: "English", hi: "Hindi", kn: "Kannada", ta: "Tamil", te: "Telugu" };
+const RULES = "You are a mental-wellness support assistant, not a medical or clinical professional. Respond kindly and in 60 words or fewer. Ask no more than one question. Discuss only mental wellness and gently redirect unrelated requests. Never diagnose, recommend medicines, claim to be human or a therapist, or create false information. If someone mentions suicide, self-harm, or immediate danger, encourage them to call 112 or Tele-MANAS 14416 now and reach someone they trust.";
 
 export default {
   async fetch(request, env) {
@@ -33,6 +34,8 @@ export default {
       if (!validMessages || body.messages[body.messages.length - 1].role !== "user") {
         return reply({ error: "Invalid messages" }, 400);
       }
+      const language = LANGUAGE_NAMES[body.language] ? body.language : "en";
+      const languageRule = `Reply naturally in ${LANGUAGE_NAMES[language]}. Match the user's language.`;
       const contents = body.messages.map(message => ({
         role: message.role,
         parts: [{ text: message.text }]
@@ -41,7 +44,7 @@ export default {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: RULES }] },
+          systemInstruction: { parts: [{ text: `${RULES} ${languageRule}` }] },
           contents,
           generationConfig: { maxOutputTokens: 160 }
         })

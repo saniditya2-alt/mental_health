@@ -29,17 +29,18 @@
     <a href="chat.html" aria-current="page">AI Chat</a>
   </nav>
   <main>
-    <h1>Talk it through</h1>
-    <p>This is a computer program, not a person or therapist. For adults 18+ only. When AI mode is active, your messages are sent to Google and may be stored and reviewed. This website does not save chats. Please do not share personal details.</p>
+    <h1 data-i18n="chat_title">Talk it through</h1>
+    <p data-i18n="chat_notice">This is a computer program, not a person or therapist. For adults 18+ only. When AI mode is active, your messages are sent to Google and may be stored and reviewed. This website does not save chats. Please do not share personal details.</p>
     <p id="mode" class="privacy-note"></p>
     <div id="log" class="card" aria-live="polite"></div>
     <div id="chips"></div>
     <form id="chat" class="filter-row">
       <input type="text" id="msg" style="flex:1 1 220px" autocomplete="off" maxlength="500" placeholder="Type how you are feeling..." aria-label="Message">
-      <button>Send</button>
+      <button data-i18n="send">Send</button>
     </form>
   </main>
   <script src="config.js"></script>
+  <script src="i18n.js"></script>
   <script src="chat.js"></script>
 </body>
 </html>
