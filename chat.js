@@ -68,7 +68,10 @@ const CHAT_TEXT = {
 
 const LANG_RULES = {
   en: [
+    [/^hi\b|^hello\b|^hey\b|^namaste\b/i, "Hello. I'm here to listen. How have you been feeling lately?"],
     [/sleep|insomnia|awake/i, "Poor sleep is hard. Try a fixed bedtime, keep your phone away before bed, and breathe out slowly. What keeps you awake?"],
+    [/headache|head pain|migraine/i, "Headaches can make everything feel harder. Rest in a quiet, dim place, drink water, and avoid screens for a while. If it is severe, sudden, or keeps happening, consider speaking to a doctor. What else are you experiencing?"],
+    [/tired|fatigue|exhausted|drained/i, "Feeling tired can affect your mood and concentration. Try a short rest, regular meals, and water. If it lasts, a health professional can help. What has been making you tired?"],
     [/stress|pressure|work|exam|study|money|job|burn/i, "That sounds like a lot of pressure. What is weighing on you the most? Picking one small next step can help."],
     [/anxi|worr|panic|nervous|scared|afraid/i, "Worry can feel heavy. Try breathing in for 4 counts and out for 6. What is the worry about?"],
     [/sad|low|depress|cry|hopeless|empty/i, "I'm sorry you're feeling this way. Could you talk to someone you trust today?"],
